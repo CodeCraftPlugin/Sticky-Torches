@@ -15,5 +15,9 @@ public class StickyTorches implements ModInitializer {
         StickyTorchesItemsRegistry.init();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
                 .register((itemGroup) -> itemGroup.add(StickyTorchesItemsRegistry.STICKY_TORCH));
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register((itemGroup) -> itemGroup.add(StickyTorchesItemsRegistry.SOUL_STICKY_TORCH));
+
     }
 }

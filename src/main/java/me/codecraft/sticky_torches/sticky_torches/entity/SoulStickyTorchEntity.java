@@ -40,15 +40,15 @@ public class SoulStickyTorchEntity extends ThrownItemEntity {
 
     protected void onBlockCollision(BlockState state) {
         super.onBlockCollision(state);
-        if (!this.getWorld().isClient) { // Ensure this runs only on the server
-            ServerWorld serverWorld = (ServerWorld) this.getWorld();
+        if (!this.getEntityWorld().isClient()) { // Ensure this runs only on the server
+            ServerWorld serverWorld = (ServerWorld) this.getEntityWorld();
             BlockPos hitPos = this.getBlockPos();
             Direction hitDirection = this.getHorizontalFacing();// for some unknown reason this minecraft gets east and west wrong but places the torch in the right way
             BlockState torchState;
             PlayerEntity player = Objects.requireNonNull((PlayerEntity) this.getOwner());
             // Check if the block below the collided block is air
 
-            if (state.isSideSolidFullSquare(this.getWorld(), hitPos, hitDirection)){
+            if (state.isSideSolidFullSquare(this.getEntityWorld(), hitPos, hitDirection)){
                 System.out.println("hit a solid block");
                 if ((hitDirection==Direction.NORTH||hitDirection==Direction.SOUTH)){
                     torchState = Blocks.SOUL_WALL_TORCH.getDefaultState().with(WallTorchBlock.FACING, hitDirection.getOpposite());

@@ -23,7 +23,7 @@ public class Sticky extends Item  {
         world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_SNOWBALL_THROW, SoundCategory.NEUTRAL, 0.5F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
         StickyTorchEntity stickyTorchEntity = new StickyTorchEntity(user,world,itemStack);
         SoulStickyTorchEntity soulstickyTorchEntity = new SoulStickyTorchEntity(user,world,itemStack);
-        if (!world.isClient) {
+        if (!world.isClient()) {
             if(itemStack.getItem()==StickyTorchesItemsRegistry.STICKY_TORCH){
                 stickyTorchEntity.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, POWER, 0f);
                 world.spawnEntity(stickyTorchEntity);
